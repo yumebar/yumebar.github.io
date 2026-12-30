@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YumeBar 梦馆</title>
+  <meta name="description" content="在 YumeBar 梦馆，和 AI 角色聊天，一起写下你们的故事。">
+  <meta name="theme-color" content="#091638">
+  <meta property="og:title" content="YumeBar 梦馆">
+  <meta property="og:description" content="今晚，想遇见谁？和 AI 角色聊天，一起写下你们的故事。">
+  <meta property="og:image" content="https://yumebar.github.io/night.webp">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <img class="scene" src="night.webp" alt="" fetchpriority="high">
+  <header>
+    <img src="mark.svg" width="46" height="46" alt="">
+    <label class="language">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/>
+        <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
+        <path d="M2.5 12h19"/>
+      </svg>
+      <span id="selected" aria-hidden="true">简体中文</span>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="m2 4 4 4 4-4"/>
+      </svg>
+      <select id="language" aria-label="选择语言">
+        <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+        <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+        <option lang="en" value="en">English</option>
+        <option lang="ja" value="ja">日本語</option>
+      </select>
+    </label>
+  </header>
+  <main>
+    <h1>
+      <span class="wordmark">
+        <img src="yumebar.svg" width="3520" height="648" alt="YumeBar">
+        <svg class="stars" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M32 19C35 40 38 43 53 46 38 49 35 53 32 73 29 53 26 49 11 46 26 43 29 40 32 19Z"/>
+          <path d="M59 0Q60 13 70 14 60 16 59 28 57 16 48 14 57 13 59 0Z"/>
+          <circle cx="69" cy="48" r="3"/>
+        </svg>
+      </span>
+      <span class="name" lang="zh-Hans">梦馆</span>
+    </h1>
+    <p id="invitation">今晚，想遇见谁？</p>
+    <p id="description">和 AI 角色聊天，一起写下你们的故事。</p>
+  </main>
+  <footer>
+    <small>© 2026 YumeBar</small>
+    <a href="https://github.com/yumebar" lang="en">GitHub
+      <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
+        <path d="M3 13 13 3M4 3h9v9"/>
+      </svg>
+    </a>
+  </footer>
+  <script>
+    const translations = {
+      'zh-Hans': ['选择语言', '今晚，想遇见谁？', '和 AI 角色聊天，一起写下你们的故事。'],
+      'zh-Hant': ['選擇語言', '今晚，想遇見誰？', '和 AI 角色聊天，一起寫下你們的故事。'],
+      en: ['Choose language', 'Who will you meet tonight?', 'Chat with AI characters and write a story together.'],
+      ja: ['言語を選択', '今夜は、誰に会いたい？', 'AIキャラクターと語り合い、ふたりの物語を紡ごう。']
+    };
+    const language = document.getElementById('language');
+    function showLanguage() {
+      const [label, invitation, description] = translations[language.value];
+      document.documentElement.lang = language.value;
+      language.setAttribute('aria-label', label);
+      document.getElementById('selected').textContent = language.selectedOptions[0].textContent;
+      document.getElementById('invitation').textContent = invitation;
+      document.getElementById('description').textContent = description;
+    }
+    const locale = navigator.language;
+    language.value = /^zh-(TW|HK|MO|Hant)/i.test(locale) ? 'zh-Hant'
+      : locale.startsWith('zh') ? 'zh-Hans' : locale.startsWith('ja') ? 'ja' : 'en';
+    showLanguage();
+    language.addEventListener('change', showLanguage);
+  </script>
+</body>
+</html>
