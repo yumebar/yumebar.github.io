@@ -1,0 +1,123 @@
+/* The page itself is neutral. Colour belongs to three things only: the YumeBar logo,
+   the character, and the one main button (--accent, a pale tint of the logo's lilac). */
+:root {
+  color-scheme: light;
+  --bg: #f4f3f5;
+  --card: #fbfafc;
+  --soft: #eae8ed;
+  --edge: #dcd9e0;
+  --text: #47424f;
+  --text-2: #6b6673;
+  --bezel: #a5a0ac;
+  --bezel-2: #c3bfc9;
+  --screen: #e9e7ec;
+  --accent: #ddd2f4;
+  --accent-hover: #d0c1f0;
+  --on-accent: #43345f;
+  --line: 1px solid var(--edge);
+  --gutter: max(5vw, 20px);
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1d1c20;
+  --card: #26252a;
+  --soft: #323037;
+  --edge: #38363d;
+  --text: #d9d6de;
+  --text-2: #a29da9;
+  --bezel: #4b4851;
+  --bezel-2: #5c5963;
+  --screen: #2b2a30;
+  --accent: #b9abd8;
+  --accent-hover: #c8bce3;
+  --on-accent: #28213a;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 17px/1.75 'Chiron GoRound TC', 'PingFang HK', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2 { font-weight: 800; line-height: 1.18; letter-spacing: 0; }
+h2 { font-size: clamp(32px, 4.2vw, 54px); }
+/* Keeps Chinese phrases whole when a heading wraps. */
+h1 span, h2 span, .keep { display: inline-block; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--text-2); outline-offset: 3px; border-radius: 12px; }
+
+.band { padding-inline: var(--gutter); }
+.inner { max-width: 1200px; margin-inline: auto; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.btn:hover { background: var(--edge); }
+.btn.main { background: var(--accent); color: var(--on-accent); }
+.btn.main:hover { background: var(--accent-hover); }
+.btn.main.soon, .btn.main.soon:hover { border: 1px dashed var(--bezel); background: transparent; color: var(--text); cursor: default; }
+.btn.small { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.textlink { font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+.top { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); min-height: 76px; font-size: 15px; }
+.top .logo { margin-right: auto; }
+.top a:not(.btn, .logo) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.top a:not(.btn, .logo):hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.logo { display: inline-flex; align-items: center; min-height: 48px; }
+.logo img { width: auto; height: 40px; object-fit: contain; object-position: left; }
+
+/* Language menu and theme button take the colour of the text around them. */
+:lang(ja) body { font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif; }
+h1, h2 { word-break: keep-all; }
+.lang, .theme { height: 44px; border: 1px solid var(--edge); }
+.lang:hover, .theme:hover { background: var(--soft); }
+.lang { position: relative; flex: none; display: flex; align-items: center; border-radius: 999px; }
+.lang:focus-within { outline: 3px solid currentColor; outline-offset: 3px; }
+.lang svg { position: absolute; left: 13px; width: 19px; height: 19px; pointer-events: none; }
+.lang select { appearance: none; height: 100%; padding: 0 18px 0 40px; border: 0; border-radius: inherit; outline: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.lang option { background: #fff; color: #1d1d1d; }
+[data-theme='dark'] .lang option { background: #222; color: #f5f5f5; }
+.theme { flex: none; display: grid; place-items: center; width: 44px; padding: 0; border-radius: 50%; background: transparent; }
+.theme svg { width: 20px; height: 20px; }
+.theme .moon, [data-theme='dark'] .theme .sun { display: block; }
+.theme .sun, [data-theme='dark'] .theme .moon { display: none; }
+.narrow { display: none !important; }
+
+/* The mascot: three poses stacked so a switch never flashes. */
+.elf { position: relative; aspect-ratio: 440 / 530; }
+.elf img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-drag: none; }
+.elf[data-pose='idle'] .idle, .elf[data-pose='peek'] .peek, .elf[data-pose='shy'] .shy { opacity: 1; }
+.elf.hop { animation: hop 0.42s ease-out; }
+@keyframes hop { 35% { transform: translateY(-14px); } 70% { transform: translateY(3px); } }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .top .wide { display: none !important; }
+  .narrow { display: inline-flex !important; }
+  .logo img { height: 34px; }
+  .lang { width: 44px; border-radius: 50%; }
+  .lang svg { left: 50%; transform: translateX(-50%); }
+  .lang select { position: absolute; inset: 0; width: 100%; padding: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
